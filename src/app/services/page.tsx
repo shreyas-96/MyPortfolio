@@ -63,12 +63,12 @@ export default function Services() {
                     <div className="badge-red" style={{ display: 'inline-flex', marginBottom: '1rem' }}>
                         <Zap size={12} /> What I Build
                     </div>
-                    <h1 className="heading-lg">Services & <span className="text-gradient">Expertise</span></h1>
+                    <h1 className="heading-lg">Services &amp; <span className="text-gradient text-gradient--animated">Expertise</span></h1>
                     <div className="got-divider"><span>◆</span></div>
                     <p className="text-body">What I can build and deliver for your company or product</p>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.75rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.75rem' }}>
                     {services.map((service, index) => (
                         <motion.div
                             key={index}

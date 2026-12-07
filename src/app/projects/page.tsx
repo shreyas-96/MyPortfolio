@@ -71,8 +71,8 @@ function ProjectCarousel({ images, title }: { images: string[]; title: string })
     return (
         <div
             style={{
-                width: 'clamp(200px, 45vw, 300px)',
-                height: 'clamp(400px, 90vw, 600px)',
+                width: 'clamp(210px, 34vw, 300px)',
+                height: 'clamp(420px, 68vw, 600px)',
                 borderRadius: '1.75rem',
                 boxShadow:
                     '0 25px 60px -12px rgba(0,0,0,0.75), 0 0 30px rgba(230,36,41,0.15)',
@@ -169,7 +169,7 @@ export default function Projects() {
                     <div className="badge-red" style={{ display: 'inline-flex', marginBottom: '1rem' }}>
                         <Zap size={12} /> My Work
                     </div>
-                    <h1 className="heading-lg">Featured <span className="text-gradient">Projects</span></h1>
+                    <h1 className="heading-lg">Featured <span className="text-gradient text-gradient--animated">Projects</span></h1>
                     <div className="got-divider">
                         <span>◆</span>
                     </div>
@@ -298,7 +298,7 @@ export default function Projects() {
                                     ))}
                                 </div>
 
-                                <div style={{ display: 'flex', gap: '1rem' }}>
+                                <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
                                     {project.live ? (
                                         <a
                                             href={project.live}
@@ -352,7 +352,7 @@ export default function Projects() {
             <style
                 dangerouslySetInnerHTML={{
                     __html: `
-          @media (max-width: 768px) {
+          @media (max-width: 767px) {
             .project-row {
               grid-template-columns: 1fr !important;
               gap: 2.5rem !important;

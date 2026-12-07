@@ -75,7 +75,7 @@ export default function About() {
                     <div className="badge-red" style={{ display: 'inline-flex', marginBottom: '1rem' }}>
                         <Sparkles size={12} /> About Me
                     </div>
-                    <h1 className="heading-lg">About <span className="text-gradient">Me</span></h1>
+                    <h1 className="heading-lg">About <span className="text-gradient text-gradient--animated">Me</span></h1>
                     <div className="got-divider"><span>◆</span></div>
                 </div>
 
@@ -214,7 +214,7 @@ export default function About() {
                     <div className="badge-red" style={{ display: 'inline-flex', marginBottom: '1rem' }}>
                         <Zap size={12} /> Capabilities
                     </div>
-                    <h2 className="heading-lg">Technical <span className="text-gradient">Arsenal</span></h2>
+                    <h2 className="heading-lg">Technical <span className="text-gradient text-gradient--animated">Arsenal</span></h2>
                     <div className="got-divider"><span>◆</span></div>
                     <p className="text-body">The tools, languages, and technologies powering every project</p>
                 </div>

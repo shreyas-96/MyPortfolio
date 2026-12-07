@@ -6,121 +6,121 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 
+const NAV_LINKS = [
+    { name: 'Home', path: '/' },
+    { name: 'About & Skills', path: '/about' },
+    { name: 'Projects', path: '/projects' },
+    { name: 'Services', path: '/services' },
+    { name: 'Contact', path: '/contact' },
+];
+
 export default function Navbar() {
     const pathname = usePathname();
     const [scrolled, setScrolled] = useState(false);
-    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const [openOnPath, setOpenOnPath] = useState<string | null>(null);
+    const mobileMenuOpen = openOnPath === pathname;
 
     useEffect(() => {
         const handleScroll = () => {
             setScrolled(window.scrollY > 20);
         };
-        window.addEventListener('scroll', handleScroll);
+        handleScroll();
+        window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    const links = [
-        { name: 'Home', path: '/' },
-        { name: 'About & Skills', path: '/about' },
-        { name: 'Projects', path: '/projects' },
-        { name: 'Services', path: '/services' },
-        { name: 'Contact', path: '/contact' },
-    ];
+    useEffect(() => {
+        if (!mobileMenuOpen) return;
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') setOpenOnPath(null);
+        };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [mobileMenuOpen]);
 
     return (
         <nav
-            className="navbar"
-            style={{
-                background: scrolled ? 'rgba(8, 11, 20, 0.96)' : 'rgba(8, 11, 20, 0.70)',
-                padding: scrolled ? '0.4rem 0' : '0.5rem 0',
-                borderBottom: scrolled
-                    ? '1px solid rgba(230, 36, 41, 0.22)'
-                    : '1px solid transparent',
-                backdropFilter: 'blur(18px)',
-                boxShadow: scrolled ? '0 4px 30px rgba(0,0,0,0.5)' : 'none',
-            }}
+            className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}
+            aria-label="Primary Navigation"
         >
             <div className="container nav-container">
                 <Link href="/" className="logo">
                     <span>Shreyas</span>
-                    <span style={{ color: 'var(--accent-red)' }}>.dev</span>
+                    <span className="logo-dot">.dev</span>
                 </Link>
 
                 <div className="nav-links">
-                    {links.map((link) => (
-                        <Link
-                            key={link.path}
-                            href={link.path}
-                            className={`nav-link ${pathname === link.path ? 'active' : ''}`}
-                        >
-                            {link.name}
-                            {pathname === link.path && (
-                                <motion.div
-                                    layoutId="underline"
-                                    style={{
-                                        height: '2px',
-                                        background: 'linear-gradient(90deg, #E62429, #D9A441)',
-                                        marginTop: '4px',
-                                        borderRadius: '2px',
-                                        boxShadow: '0 0 10px rgba(230, 36, 41, 0.6)',
-                                    }}
-                                />
-                            )}
-                        </Link>
-                    ))}
+                    {NAV_LINKS.map((link) => {
+                        const isActive = pathname === link.path;
+                        return (
+                            <Link
+                                key={link.path}
+                                href={link.path}
+                                className={`nav-link ${isActive ? 'active' : ''}`}
+                                aria-current={isActive ? 'page' : undefined}
+                            >
+                                <span>{link.name}</span>
+                                {isActive && (
+                                    <motion.div
+                                        layoutId="nav-active-underline"
+                                        className="nav-active-bar"
+                                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                                    />
+                                )}
+                            </Link>
+                        );
+                    })}
                     <Link
                         href="/contact"
-                        className="btn btn-primary"
-                        style={{ padding: '0.55rem 1.3rem', fontSize: '0.82rem' }}
+                        className="btn btn-primary nav-cta"
                     >
                         Let&apos;s Connect
                     </Link>
                 </div>
 
                 <button
+                    type="button"
                     className="mobile-menu-btn"
-                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                    onClick={() => setOpenOnPath((prev) => (prev === pathname ? null : pathname))}
                     aria-label="Toggle navigation menu"
+                    aria-expanded={mobileMenuOpen}
+                    aria-controls="mobile-nav-drawer"
                 >
-                    {mobileMenuOpen ? <X /> : <Menu />}
+                    {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
                 </button>
             </div>
 
-            {/* Mobile Menu */}
             <AnimatePresence>
                 {mobileMenuOpen && (
                     <motion.div
+                        id="mobile-nav-drawer"
+                        className="mobile-nav-drawer"
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
-                        style={{
-                            position: 'absolute',
-                            top: '100%',
-                            left: 0,
-                            right: 0,
-                            background: 'rgba(8, 11, 20, 0.97)',
-                            backdropFilter: 'blur(22px)',
-                            borderBottom: '1px solid rgba(230, 36, 41, 0.18)',
-                            overflow: 'hidden',
-                        }}
+                        transition={{ duration: 0.25, ease: 'easeOut' }}
                     >
-                        <div className="container" style={{ padding: '2rem', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                            {links.map((link) => (
-                                <Link
-                                    key={link.path}
-                                    href={link.path}
-                                    className={`nav-link ${pathname === link.path ? 'active' : ''}`}
-                                    onClick={() => setMobileMenuOpen(false)}
-                                    style={{ fontSize: '1.1rem' }}
-                                >
-                                    {link.name}
-                                </Link>
-                            ))}
+                        <div className="container mobile-nav-inner">
+                            {NAV_LINKS.map((link) => {
+                                const isActive = pathname === link.path;
+                                return (
+                                    <Link
+                                        key={link.path}
+                                        href={link.path}
+                                        className={`mobile-nav-link ${isActive ? 'active' : ''}`}
+                                        aria-current={isActive ? 'page' : undefined}
+                                        onClick={() => setOpenOnPath(null)}
+                                    >
+                                        <span>{link.name}</span>
+                                        {isActive && <span className="mobile-nav-dot" aria-hidden="true" />}
+                                    </Link>
+                                );
+                            })}
                             <Link
                                 href="/contact"
-                                className="btn btn-primary"
-                                style={{ width: '100%', marginTop: '1rem' }}
-                                onClick={() => setMobileMenuOpen(false)}
+                                className="btn btn-primary w-full"
+                                style={{ marginTop: '0.5rem' }}
+                                onClick={() => setOpenOnPath(null)}
                             >
                                 Let&apos;s Connect
                             </Link>
